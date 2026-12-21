@@ -10,33 +10,156 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedFokusRouteImport } from './routes/_authenticated/fokus'
+import { Route as AuthenticatedJadwalRouteImport } from './routes/_authenticated/jadwal'
+import { Route as AuthenticatedPengingatRouteImport } from './routes/_authenticated/pengingat'
+import { Route as AuthenticatedTugasRouteImport } from './routes/_authenticated/tugas'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminMatkulRouteImport } from './routes/_authenticated/admin/matkul'
+import { Route as AuthenticatedAdminPenggunaRouteImport } from './routes/_authenticated/admin/pengguna'
+import { Route as AuthenticatedAdminPengumumanRouteImport } from './routes/_authenticated/admin/pengumuman'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedFokusRoute = AuthenticatedFokusRouteImport.update({
+  id: '/fokus',
+  path: '/fokus',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedJadwalRoute = AuthenticatedJadwalRouteImport.update({
+  id: '/jadwal',
+  path: '/jadwal',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedPengingatRoute = AuthenticatedPengingatRouteImport.update({
+  id: '/pengingat',
+  path: '/pengingat',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedTugasRoute = AuthenticatedTugasRouteImport.update({
+  id: '/tugas',
+  path: '/tugas',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAdminMatkulRoute =
+  AuthenticatedAdminMatkulRouteImport.update({
+    id: '/admin/matkul',
+    path: '/admin/matkul',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAdminPenggunaRoute =
+  AuthenticatedAdminPenggunaRouteImport.update({
+    id: '/admin/pengguna',
+    path: '/admin/pengguna',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedAdminPengumumanRoute =
+  AuthenticatedAdminPengumumanRouteImport.update({
+    id: '/admin/pengumuman',
+    path: '/admin/pengumuman',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/fokus': typeof AuthenticatedFokusRoute
+  '/jadwal': typeof AuthenticatedJadwalRoute
+  '/pengingat': typeof AuthenticatedPengingatRoute
+  '/tugas': typeof AuthenticatedTugasRoute
+  '/admin/matkul': typeof AuthenticatedAdminMatkulRoute
+  '/admin/pengguna': typeof AuthenticatedAdminPenggunaRoute
+  '/admin/pengumuman': typeof AuthenticatedAdminPengumumanRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/fokus': typeof AuthenticatedFokusRoute
+  '/jadwal': typeof AuthenticatedJadwalRoute
+  '/pengingat': typeof AuthenticatedPengingatRoute
+  '/tugas': typeof AuthenticatedTugasRoute
+  '/admin/matkul': typeof AuthenticatedAdminMatkulRoute
+  '/admin/pengguna': typeof AuthenticatedAdminPenggunaRoute
+  '/admin/pengumuman': typeof AuthenticatedAdminPengumumanRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/fokus': typeof AuthenticatedFokusRoute
+  '/_authenticated/jadwal': typeof AuthenticatedJadwalRoute
+  '/_authenticated/pengingat': typeof AuthenticatedPengingatRoute
+  '/_authenticated/tugas': typeof AuthenticatedTugasRoute
+  '/_authenticated/admin/matkul': typeof AuthenticatedAdminMatkulRoute
+  '/_authenticated/admin/pengguna': typeof AuthenticatedAdminPenggunaRoute
+  '/_authenticated/admin/pengumuman': typeof AuthenticatedAdminPengumumanRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/fokus'
+    | '/jadwal'
+    | '/pengingat'
+    | '/tugas'
+    | '/admin/matkul'
+    | '/admin/pengguna'
+    | '/admin/pengumuman'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/fokus'
+    | '/jadwal'
+    | '/pengingat'
+    | '/tugas'
+    | '/admin/matkul'
+    | '/admin/pengguna'
+    | '/admin/pengumuman'
+    | '/admin'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/fokus'
+    | '/_authenticated/jadwal'
+    | '/_authenticated/pengingat'
+    | '/_authenticated/tugas'
+    | '/_authenticated/admin/matkul'
+    | '/_authenticated/admin/pengguna'
+    | '/_authenticated/admin/pengumuman'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +171,110 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/fokus': {
+      id: '/_authenticated/fokus'
+      path: '/fokus'
+      fullPath: '/fokus'
+      preLoaderRoute: typeof AuthenticatedFokusRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/jadwal': {
+      id: '/_authenticated/jadwal'
+      path: '/jadwal'
+      fullPath: '/jadwal'
+      preLoaderRoute: typeof AuthenticatedJadwalRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/pengingat': {
+      id: '/_authenticated/pengingat'
+      path: '/pengingat'
+      fullPath: '/pengingat'
+      preLoaderRoute: typeof AuthenticatedPengingatRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/tugas': {
+      id: '/_authenticated/tugas'
+      path: '/tugas'
+      fullPath: '/tugas'
+      preLoaderRoute: typeof AuthenticatedTugasRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/matkul': {
+      id: '/_authenticated/admin/matkul'
+      path: '/admin/matkul'
+      fullPath: '/admin/matkul'
+      preLoaderRoute: typeof AuthenticatedAdminMatkulRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/pengguna': {
+      id: '/_authenticated/admin/pengguna'
+      path: '/admin/pengguna'
+      fullPath: '/admin/pengguna'
+      preLoaderRoute: typeof AuthenticatedAdminPenggunaRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/admin/pengumuman': {
+      id: '/_authenticated/admin/pengumuman'
+      path: '/admin/pengumuman'
+      fullPath: '/admin/pengumuman'
+      preLoaderRoute: typeof AuthenticatedAdminPengumumanRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
+interface AuthenticatedRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedFokusRoute: typeof AuthenticatedFokusRoute
+  AuthenticatedJadwalRoute: typeof AuthenticatedJadwalRoute
+  AuthenticatedPengingatRoute: typeof AuthenticatedPengingatRoute
+  AuthenticatedTugasRoute: typeof AuthenticatedTugasRoute
+  AuthenticatedAdminMatkulRoute: typeof AuthenticatedAdminMatkulRoute
+  AuthenticatedAdminPenggunaRoute: typeof AuthenticatedAdminPenggunaRoute
+  AuthenticatedAdminPengumumanRoute: typeof AuthenticatedAdminPengumumanRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedFokusRoute: AuthenticatedFokusRoute,
+  AuthenticatedJadwalRoute: AuthenticatedJadwalRoute,
+  AuthenticatedPengingatRoute: AuthenticatedPengingatRoute,
+  AuthenticatedTugasRoute: AuthenticatedTugasRoute,
+  AuthenticatedAdminMatkulRoute: AuthenticatedAdminMatkulRoute,
+  AuthenticatedAdminPenggunaRoute: AuthenticatedAdminPenggunaRoute,
+  AuthenticatedAdminPengumumanRoute: AuthenticatedAdminPengumumanRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
